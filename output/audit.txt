@@ -1,0 +1,78 @@
+# Output of build.sh on a fresh copy (Lean 4.37.1, Mathlib v4.37.1 at 58f6e1ab), 2026-12-24.
+# Every module compiled with plain lean and warnings as errors (Challenge.lean, which states the theorem
+# with `sorry` on purpose, without that flag); then Audit.lean ran and leanchecker replayed each module.
+M14.Defs: ok
+M14.Struct: ok
+M14.Test: ok
+M14.BetaA: ok
+M14.Beta: ok
+M14.Spec: ok
+M14.Words: ok
+M14.Monomial: ok
+M14.ExactA: ok
+M14.Exact: ok
+M14.HalfA: ok
+M14.Half: ok
+M14.Kappa: ok
+M14.KapCau: ok
+M14.MarginalA: ok
+M14.Marginal: ok
+M14.VerticalA: ok
+M14.VerticalB: ok
+M14.Vertical: ok
+M14.Exists: ok
+M14.MomentsA: ok
+M14.MomentsB: ok
+M14.Moments: ok
+M14.LowerA: ok
+M14.LowerB: ok
+M14.Raney: ok
+M14.Lower: ok
+M14.GapA: ok
+M14.GapB: ok
+M14.Gap: ok
+M14.TrotterA: ok
+M14.TrotterB: ok
+M14.Trotter: ok
+M14.Main: ok
+M14.FC40A: ok
+Challenge.lean:68:8: warning: declaration uses `sorry`
+Challenge: ok
+Solution: ok
+'OpenQuantumProblem40.refined_bmv.parts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M14.wordMeanLower_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M14.evenly_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M14.trotter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M14.exists_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M14.integral_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker: ok
+
+# Output of `lake comparator --paranoid --inadvisably-no-sandbox` after `lake build` on another fresh
+# copy, 2026-12-24. The sandbox was off because bubblewrap cannot create user namespaces on the machine
+# used; Palomar runs the same check in its sandbox.
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [18446/18449] Replayed Challenge
+warning: Challenge.lean:68:8: declaration uses `sorry`
+Build completed successfully (18449 jobs).
+Exporting [the constants of the compared theorem; list omitted]
+Building Solution
+Build completed successfully (18520 jobs).
+Exporting [the constants of the compared theorem; list omitted]
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 63267 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 63270 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 63270 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
